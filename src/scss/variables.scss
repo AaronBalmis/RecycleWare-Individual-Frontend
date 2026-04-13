@@ -1,0 +1,73 @@
+$primary: rgb(8, 53, 80); // Azul marino profundo
+$secondary: rgb(60, 162, 146); // Verde azulado
+$success: rgb(78, 190, 149); // Verde Menta
+
+$info: rgb(33, 158, 188); // Azul cielo (Para información)
+$warning: rgb(255, 183, 3); // Ámbar
+$danger: rgb(231, 111, 81); // Terracota
+$light: rgb(250, 246, 246); // Fondo principal #F7F9FB
+$dark: rgb(18, 27, 38); // Texto muy oscuro (casi negro) #1D2D35
+
+$body-bg: $light;
+$fondo-secundario: rgb(236, 248, 248);
+
+$font-roboto: 'Roboto';
+$font-alexandria: 'Alexandria';
+
+$font-family-base: $font-roboto;
+
+$headings-font-family: $font-alexandria;
+
+$weight-titulo: 600;
+
+$weight-titulo: 700;
+
+$font-size-base: 1.1rem;
+$h1-font-size: $font-size-base * 2.5; // Aproximadamente 40px
+$h2-font-size: $font-size-base * 2; // Aproximadamente 32px
+$h3-font-size: $font-size-base * 1.75;
+$h4-font-size: $font-size-base * 1.5;
+$h5-font-size: $font-size-base * 1.25;
+$h6-font-size: $font-size-base;
+
+$theme-colors: (
+    "primary": $primary,
+    "secondary": $secondary,
+    "success": $success,
+    "info": $info,
+    "warning": $warning,
+    "danger": $danger,
+    "light": $light,
+    "dark": $dark
+);
+
+.titulo {
+    color: $primary;
+    font-weight: $weight-titulo;
+    text-align: center;
+    padding-bottom: 1.8rem;
+
+}
+
+$box-shadow: 0px 0px 7px 0px $dark;
+
+.img-tarjeta {
+    height: 14rem;
+}
+
+.btn-primary {
+    padding: 0.5rem 3rem;
+}
+
+
+.icono-lg{
+    color: $primary;
+    font-size: 4rem;
+}
+
+.icon-circle {
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    flex-shrink: 0;
+}

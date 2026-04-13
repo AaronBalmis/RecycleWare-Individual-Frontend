@@ -1,1 +1,26 @@
-/* You can add global styles to this file, and also import other style files */
+@import './scss/variables';
+
+@import '../node_modules/bootstrap/scss/bootstrap';
+
+@font-face {
+    font-family: 'Roboto';
+    src: url('assets/fonts/Roboto-VariableFont_wdth,wght.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Alexandria';
+    src: url('assets/fonts/Alexandria-VariableFont_wght.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+  background-color: $light;
+  font-family: $font-family-base;
+  margin: 0;
+  padding: 0;
+}

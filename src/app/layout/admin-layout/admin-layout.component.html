@@ -1,0 +1,60 @@
+<div class="admin-layout">
+  <aside class="admin-layout__sidebar sidebar">
+    <div class="sidebar__header">
+      <img src="assets/img/logo.png" alt="Logo" class="sidebar__logo">
+    </div>
+
+    <nav class="sidebar__nav nav-menu">
+      <ul class="nav-menu__list">
+        <li class="nav-menu__item">
+          <a routerLink="dashboard" routerLinkActive="nav-menu__link--active" class="nav-menu__link ">
+            <i class="icon-dashboard"></i> <span>Panel General</span>
+          </a>
+        </li>
+        <li class="nav-menu__item">
+          <a routerLink="inventario" routerLinkActive="nav-menu__link--active" class="nav-menu__link">
+            <i class="icon-inventory"></i> <span>Inventario</span>
+          </a>
+        </li>
+        <li class="nav-menu__item">
+          <a routerLink="usuarios" routerLinkActive="nav-menu__link--active" class="nav-menu__link">
+            <i class="icon-users"></i> <span>Usuarios</span>
+          </a>
+        </li>
+        <li class="nav-menu__item">
+          <a routerLink="moderacion" routerLinkActive="nav-menu__link--active" class="nav-menu__link">
+            <i class="icon-star"></i> <span>Moderación</span>
+          </a>
+        </li>
+        <li class="nav-menu__item">
+          <a routerLink="configuracion" routerLinkActive="nav-menu__link--active" class="nav-menu__link">
+            <i class="icon-settings"></i> <span>Configuración</span>
+          </a>
+        </li>
+        <li class="nav-menu__item">
+          <a routerLink="perfil" routerLinkActive="nav-menu__link--active" class="nav-menu__link">
+            <i class="icon-user"></i> <span>Perfil</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <footer class="sidebar__footer">
+      <button class="nav-menu__link nav-menu__link--logout">
+        <i class="icon-logout"></i> <span>Cerrar Sesión</span>
+      </button>
+    </footer>
+  </aside>
+
+  <main class="admin-layout__main">
+    <header class="admin-layout__topbar topbar">
+      <h1 class="topbar__title">Administración</h1>
+      <div class="topbar__actions">
+        </div>
+    </header>
+
+    <section class="admin-layout__content">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+</div>
