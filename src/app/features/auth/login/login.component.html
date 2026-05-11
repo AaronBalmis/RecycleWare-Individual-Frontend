@@ -1,1 +1,63 @@
-<p>login works!</p>
+<div class="min-vh-100 d-flex justify-content-center align-items-center bg-light">
+  <div class="card shadow-lg border-0" style="max-width: 400px; width: 100%;">
+    <div class="card-body p-5">
+      
+      <div class="text-center mb-4">
+        <h2 class="fw-bold text-primary">RecycleWare</h2>
+        <p class="text-muted">Inicia sesión en tu panel de control</p>
+      </div>
+
+      @if (mensajeError) {
+        <div class="alert alert-danger text-center small mb-4">
+          {{ mensajeError }}
+        </div>
+      }
+
+      <form [formGroup]="loginForm" (ngSubmit)="iniciarSesion()">
+        
+        <div class="mb-3">
+          <label class="form-label fw-semibold text-muted small">Correo Electrónico</label>
+          <input 
+            type="email" 
+            class="form-control form-control-lg fs-6" 
+            formControlName="correo"
+            placeholder="Correo del administrador"
+            [class.is-invalid]="loginForm.get('correo')?.invalid && loginForm.get('correo')?.touched">
+          
+          @if (loginForm.get('correo')?.invalid && loginForm.get('correo')?.touched) {
+            <div class="invalid-feedback">Introduce un correo válido.</div>
+          }
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-semibold text-muted small">Contraseña</label>
+          <input 
+            type="password" 
+            class="form-control form-control-lg fs-6" 
+            formControlName="contrasenia" 
+            placeholder="••••••••"
+            [class.is-invalid]="loginForm.get('contrasenia')?.invalid && loginForm.get('contrasenia')?.touched">
+          
+          @if (loginForm.get('contrasenia')?.invalid && loginForm.get('contrasenia')?.touched) {
+            <div class="invalid-feedback">La contraseña es obligatoria.</div>
+          }
+        </div>
+
+        <button 
+          type="submit" 
+          class="btn btn-primary w-100 btn-lg fs-6 fw-bold" 
+          [disabled]="loginForm.invalid || cargando">
+          
+          @if (cargando) {
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Verificando...
+          } @else {
+            Acceder
+          }
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,146 @@
+<div class="container-fluid p-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold m-0">Gestión de Usuarios</h2>
+    <button class="btn btn-primary shadow-sm">
+      <i class="bi bi-person-plus me-2"></i>Nuevo Usuario
+    </button>
+  </div>
+
+  <div class="col-md-4">
+        <label class="form-label text-muted small fw-bold"
+          >Selecciona el tipo de usuario</label
+        >
+      </div>
+
+  <div class="d-flex mb-3 gap-2">
+    <button
+      class="btn btn-sm rounded-pill btn-filtro"
+      [ngClass]="filtroRol === 'TODOS' ? 'btn-dark' : 'btn-outline-dark'"
+      (click)="cambiarFiltro('TODOS')"
+    >
+      Todos
+    </button>
+    <button
+      class="btn btn-sm rounded-pill btn-filtro"
+      [ngClass]="filtroRol === 'ADMIN' ? 'btn-danger' : 'btn-outline-danger'"
+      (click)="cambiarFiltro('ADMIN')"
+    >
+      Administradores
+    </button>
+    <button
+      class="btn btn-sm rounded-pill btn-filtro"
+      [ngClass]="
+        filtroRol === 'EMPRESA' ? 'btn-success' : 'btn-outline-success'
+      "
+      (click)="cambiarFiltro('EMPRESA')"
+    >
+      Empresas
+    </button>
+    <button
+      class="btn btn-sm rounded-pill btn-filtro"
+      [ngClass]="
+        filtroRol === 'PARTICULAR' ? 'btn-primary' : 'btn-outline-primary'
+      "
+      (click)="cambiarFiltro('PARTICULAR')"
+    >
+      Particulares
+    </button>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="bg-light">
+            <tr>
+              <th class="ps-4 col-usuario">Usuario / Entidad</th>
+              <th class="col-email">Email</th>
+              <th class="col-localidad">Localidad</th>
+              <th
+                (click)="alternarOrdenRol()"
+                class="cursor-pointer user-select-none hover-highlight col-rol"
+              >
+                Rol
+                <i
+                  class="bi ms-1"
+                  [ngClass]="
+                    ordenRol === 'asc'
+                      ? 'bi-sort-alpha-down'
+                      : 'bi-sort-alpha-up'
+                  "
+                ></i>
+              </th>
+              <th class="text-end pe-4 col-acciones">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of usuariosFiltrados; track user.id) {
+              <tr>
+                <td class="ps-4">
+                  <div class="d-flex align-items-center">
+                    <div class="avatar-circle me-3">
+                      {{ user?.nombre ? user.nombre[0].toUpperCase() : "U" }}
+                    </div>
+                    <div>
+                      <div class="fw-bold">
+                        {{ user?.nombre || "Sin nombre" }}
+                      </div>
+                      @if (user?.razonSocial) {
+                        <small class="text-muted">{{ user.razonSocial }}</small>
+                      }
+                    </div>
+                  </div>
+                </td>
+                <td>{{ user?.correo || "N/A" }}</td>
+                <td>{{ user?.localidad || "N/A" }}</td>
+                <td>
+                  @if (user?.rol) {
+                    <span
+                      class="badge rounded-pill"
+                      [ngClass]="getBadgeClass(user.rol)"
+                    >
+                      {{ user.rol }}
+                    </span>
+                  }
+                </td>
+                <td class="text-end pe-4">
+                  <button class="btn btn-sm btn-outline-secondary me-2">
+                    Editar
+                  </button>
+                  <button
+                    class="btn btn-sm"
+                    [ngClass]="
+                      user?.id === adminIdActual
+                        ? 'btn-secondary opacity-50'
+                        : 'btn-outline-danger'
+                    "
+                    [disabled]="user?.id === adminIdActual"
+                    [title]="
+                      user?.id === adminIdActual
+                        ? 'No puedes eliminarte a ti mismo'
+                        : 'Eliminar usuario'
+                    "
+                    (click)="user?.id ? eliminarUsuario(user.id) : null"
+                  >
+                    Borrar
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="text-center py-5 text-muted">
+                  @if (cargando) {
+                    <div class="spinner-border spinner-border-sm me-2"></div>
+                    Cargando usuarios...
+                  } @else {
+                    No hay usuarios que coincidan con este filtro.
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

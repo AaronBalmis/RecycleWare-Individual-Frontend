@@ -22,11 +22,11 @@ export const routes: Routes = [
       },
       { 
         path: 'usuarios', 
-        loadComponent: () => import('./features/users/user-list/user-list.component').then(m => m.UserListComponent) 
+        loadComponent: () => import('./features/users/user/user.component').then(m => m.UsersComponent) 
       },
       { 
         path: 'inventario', 
-        loadComponent: () => import('./features/inventory/inventory-list/inventory-list.component').then(m => m.InventoryListComponent) 
+        loadComponent: () => import('./features/inventory/inventory/inventory.component').then(m => m.InventoryComponent) 
       },
       { 
         path: 'solicitudes', 
@@ -42,7 +42,7 @@ export const routes: Routes = [
       },
       { 
         path: 'perfil', 
-        loadComponent: () => import('./features/profile/profile-detail/profile-detail.component').then(m => m.ProfileDetailComponent) 
+        loadComponent: () => import('./features/profile/profile/profile.component').then(m => m.ProfileComponent) 
       }
     ]
   },

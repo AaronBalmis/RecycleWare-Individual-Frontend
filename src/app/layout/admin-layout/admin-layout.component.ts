@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../core/services/auth.services'; 
 
 @Component({
   selector: 'app-admin-layout',
@@ -9,5 +10,14 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './admin-layout.component.scss'
 })
 export class AdminLayoutComponent {
-  // Aquí podemos gestionar el estado del Sidebar si quisiéramos hacerlo colapsable
+  private authService = inject(AuthService);
+  private router = inject(Router);
+
+  cerrarSesion(): void {
+    // 1. Borramos la sesión
+    this.authService.logout();
+    
+    // 2. Redirigimos al login
+    this.router.navigate(['/login']);
+  }
 }

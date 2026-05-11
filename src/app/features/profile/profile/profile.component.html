@@ -1,0 +1,187 @@
+<div class="profile-container p-4">
+  <h2 class="mb-4 fw-bold">Perfil de Administrador</h2>
+
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0 bg-white">
+        <div class="card-body p-4">
+          <h5 class="card-title mb-4 text-primary fw-semibold">
+            Información Personal
+          </h5>
+
+          @if (mensajeExito) {
+            <div class="alert alert-success small mb-4">{{ mensajeExito }}</div>
+          }
+
+          <form [formGroup]="perfilForm" (ngSubmit)="guardarCambios()">
+            <div class="mb-3">
+              <label class="form-label text-muted small fw-bold"
+                >Nombre del Administrador</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                formControlName="nombre"
+                [class.is-invalid]="
+                  perfilForm.get('nombre')?.invalid &&
+                  perfilForm.get('nombre')?.touched
+                "
+              />
+              @if (
+                perfilForm.get("nombre")?.errors?.["pattern"] &&
+                perfilForm.get("nombre")?.touched
+              ) {
+                <div class="invalid-feedback small">
+                  El nombre solo puede contener letras.
+                </div>
+              }
+              @if (
+                perfilForm.get("nombre")?.errors?.["minlength"] &&
+                perfilForm.get("nombre")?.touched
+              ) {
+                <div class="invalid-feedback small">
+                  Debe tener al menos 3 caracteres.
+                </div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label text-muted small fw-bold"
+                >Correo Electrónico</label
+              >
+              <input
+                type="email"
+                class="form-control"
+                formControlName="email"
+                [class.is-invalid]="
+                  perfilForm.get('email')?.invalid &&
+                  perfilForm.get('email')?.touched
+                "
+              />
+              @if (
+                perfilForm.get("email")?.errors?.["email"] &&
+                perfilForm.get("email")?.touched
+              ) {
+                <div class="invalid-feedback small">
+                  Introduce una dirección de correo válida.
+                </div>
+              }
+              <div class="form-text small">
+                Nota: Si cambias el correo, se cerrará la sesión por seguridad.
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label text-muted small fw-bold"
+                >Teléfono de Contacto</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                formControlName="telefono"
+                [class.is-invalid]="
+                  perfilForm.get('telefono')?.invalid &&
+                  perfilForm.get('telefono')?.touched
+                "
+              />
+              @if (
+                perfilForm.get("telefono")?.invalid &&
+                perfilForm.get("telefono")?.touched
+              ) {
+                <div class="invalid-feedback small">
+                  Introduce un número de teléfono válido (9-12 dígitos).
+                </div>
+              }
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary px-4"
+              [disabled]="perfilForm.invalid || cargando"
+            >
+              {{ cargando ? "Guardando..." : "Guardar Cambios" }}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0 bg-white h-100">
+        <div class="card-body p-4">
+          <h5 class="card-title mb-4 text-primary fw-semibold">
+            Seguridad de la Cuenta
+          </h5>
+
+          <form [formGroup]="passwordForm" (ngSubmit)="cambiarPassword()">
+            <div class="mb-3">
+              <label class="form-label text-muted small fw-bold"
+                >Contraseña Actual</label
+              >
+              <input
+                type="password"
+                class="form-control"
+                formControlName="currentPassword"
+                [class.is-invalid]="
+                  passwordForm.get('currentPassword')?.invalid &&
+                  passwordForm.get('currentPassword')?.touched
+                "
+              />
+            </div>
+
+            <hr class="my-4 text-muted opacity-25" />
+
+            <div class="mb-3">
+              <label class="form-label text-muted small fw-bold"
+                >Nueva Contraseña</label
+              >
+              <input
+                type="password"
+                class="form-control"
+                formControlName="newPassword"
+                [class.is-invalid]="
+                  passwordForm.get('newPassword')?.invalid &&
+                  passwordForm.get('newPassword')?.touched
+                "
+              />
+              <div class="form-text small">Mínimo 8 caracteres.</div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label text-muted small fw-bold"
+                >Repetir Nueva Contraseña</label
+              >
+              <input
+                type="password"
+                class="form-control"
+                formControlName="confirmPassword"
+                [class.is-invalid]="
+                  (passwordForm.get('confirmPassword')?.touched &&
+                    passwordForm.get('confirmPassword')?.invalid) ||
+                  passwordForm.errors?.['passwordMismatch']
+                "
+              />
+
+              @if (
+                passwordForm.errors?.["passwordMismatch"] &&
+                passwordForm.get("confirmPassword")?.touched
+              ) {
+                <div class="invalid-feedback d-block small">
+                  Las contraseñas no coinciden.
+                </div>
+              }
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-outline-primary px-4 w-100"
+              [disabled]="passwordForm.invalid || cargando"
+            >
+              Actualizar Seguridad
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

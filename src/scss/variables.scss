@@ -1,15 +1,15 @@
-$primary: rgb(8, 53, 80); // Azul marino profundo
-$secondary: rgb(60, 162, 146); // Verde azulado
-$success: rgb(78, 190, 149); // Verde Menta
+$primary: hsl(203, 82%, 17%); // Azul marino profundo
+$secondary: hsl(171, 46%, 44%); // Verde azulado
+$success: hsl(158, 46%, 53%); // Verde Menta
 
-$info: rgb(33, 158, 188); // Azul cielo (Para información)
-$warning: rgb(255, 183, 3); // Ámbar
-$danger: rgb(231, 111, 81); // Terracota
-$light: rgb(250, 246, 246); // Fondo principal #F7F9FB
-$dark: rgb(18, 27, 38); // Texto muy oscuro (casi negro) #1D2D35
+$info: hsl(192, 70%, 43%); // Azul cielo (Para información)
+$warning: hsl(43, 100%, 51%); // Ámbar
+$danger: hsl(12, 76%, 61%); // Terracota
+$light: hsl(0, 29%, 97%); // Fondo principal #F7F9FB
+$dark: hsl(213, 36%, 11%); // Texto muy oscuro (casi negro) #1D2D35
 
 $body-bg: $light;
-$fondo-secundario: rgb(236, 248, 248);
+$fondo-secundario: hsl(180, 46%, 95%);
 
 $font-roboto: 'Roboto';
 $font-alexandria: 'Alexandria';

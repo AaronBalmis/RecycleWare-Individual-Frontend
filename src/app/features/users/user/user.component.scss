@@ -1,0 +1,67 @@
+@import '../../../../scss/variables'; 
+
+.table {
+  table-layout: fixed; 
+
+  thead th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    padding-top: 1.2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid $fondo-secundario; 
+    
+    &.col-usuario { width: 30%; }
+    &.col-email { width: 30%; }
+    &.col-localidad { width: 15%; }
+    &.col-rol { width: 10%; }
+    &.col-acciones { width: 15%; }
+  }
+
+  tbody td {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    color: hsl(210, 9%, 31%);
+    vertical-align: middle;
+    
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.avatar-circle {
+  width: 38px;
+  height: 38px;
+  background-color: var(--bs-primary);
+  color: $light;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+  flex-shrink: 0; 
+}
+
+.badge {
+  font-weight: 500;
+  padding: 0.5em 0.8em;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.hover-highlight:hover {
+  background-color: $fondo-secundario;
+  border-radius: 4px;
+}
+
+.btn-filtro {
+  padding: 0.35rem 1rem;
+  border-width: 1px;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+}
