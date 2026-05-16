@@ -34,11 +34,11 @@ export const routes: Routes = [
       },
       { 
         path: 'moderacion', 
-        loadComponent: () => import('./features/moderation/moderation-panel/moderation-panel.component').then(m => m.ModerationPanelComponent) 
+        loadComponent: () => import('./features/moderation/moderation-panel/moderation.component').then(m => m.ModeracionComponent) 
       },
       { 
         path: 'configuracion', 
-        loadComponent: () => import('./features/config/config-panel/config-panel.component').then(m => m.ConfigPanelComponent) 
+        loadComponent: () => import('./features/conf/configuration.component').then(m => m.ConfiguracionComponent) 
       },
       { 
         path: 'perfil', 

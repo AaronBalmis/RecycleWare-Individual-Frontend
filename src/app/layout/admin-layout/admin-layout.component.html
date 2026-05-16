@@ -1,5 +1,11 @@
 <div class="admin-layout">
-  <aside class="admin-layout__sidebar sidebar">
+  
+  <div class="sidebar-overlay" 
+       [class.sidebar-overlay--visible]="isSidebarOpen" 
+       (click)="closeSidebar()">
+  </div>
+
+  <aside class="admin-layout__sidebar sidebar" [class.sidebar--open]="isSidebarOpen">
     <div class="sidebar__header">
       <img src="assets/img/logo.png" alt="Logo" class="sidebar__logo" />
     </div>
@@ -7,78 +13,53 @@
     <nav class="sidebar__nav nav-menu">
       <ul class="nav-menu__list">
         <li class="nav-menu__item">
-          <a
-            routerLink="dashboard"
-            routerLinkActive="nav-menu__link--active"
-            class="nav-menu__link"
-          >
-            <i class="icon-dashboard"></i> <span>Panel General</span>
+          <a routerLink="dashboard" routerLinkActive="nav-menu__link--active" class="nav-menu__link" (click)="closeSidebar()">
+            <i class="bi bi-speedometer2"></i> <span>Panel General</span>
           </a>
         </li>
         <li class="nav-menu__item">
-          <a
-            routerLink="inventario"
-            routerLinkActive="nav-menu__link--active"
-            class="nav-menu__link"
-          >
-            <i class="icon-inventory"></i> <span>Inventario</span>
+          <a routerLink="inventario" routerLinkActive="nav-menu__link--active" class="nav-menu__link" (click)="closeSidebar()">
+            <i class="bi bi-box-seam"></i> <span>Inventario</span>
           </a>
         </li>
         <li class="nav-menu__item">
-          <a
-            routerLink="usuarios"
-            routerLinkActive="nav-menu__link--active"
-            class="nav-menu__link"
-          >
-            <i class="icon-users"></i> <span>Usuarios</span>
+          <a routerLink="usuarios" routerLinkActive="nav-menu__link--active" class="nav-menu__link" (click)="closeSidebar()">
+            <i class="bi bi-people"></i> <span>Usuarios</span>
           </a>
         </li>
         <li class="nav-menu__item">
-          <a
-            routerLink="moderacion"
-            routerLinkActive="nav-menu__link--active"
-            class="nav-menu__link"
-          >
-            <i class="icon-star"></i> <span>Moderación</span>
+          <a routerLink="moderacion" routerLinkActive="nav-menu__link--active" class="nav-menu__link" (click)="closeSidebar()">
+            <i class="bi bi-shield-check"></i> <span>Moderación</span>
           </a>
         </li>
         <li class="nav-menu__item">
-          <a
-            routerLink="configuracion"
-            routerLinkActive="nav-menu__link--active"
-            class="nav-menu__link"
-          >
-            <i class="icon-settings"></i> <span>Configuración</span>
+          <a routerLink="configuracion" routerLinkActive="nav-menu__link--active" class="nav-menu__link" (click)="closeSidebar()">
+            <i class="bi bi-gear"></i> <span>Configuración</span>
           </a>
         </li>
         <li class="nav-menu__item">
-          <a
-            routerLink="perfil"
-            routerLinkActive="nav-menu__link--active"
-            class="nav-menu__link"
-          >
-            <i class="icon-user"></i> <span>Perfil</span>
+          <a routerLink="perfil" routerLinkActive="nav-menu__link--active" class="nav-menu__link" (click)="closeSidebar()">
+            <i class="bi bi-person-circle"></i> <span>Perfil</span>
           </a>
         </li>
       </ul>
     </nav>
 
     <footer class="sidebar__footer">
-      <button class="nav-menu__link nav-menu__link--logout">
-        <a
-          class="nav-link text-danger"
-          style="cursor: pointer"
-          (click)="cerrarSesion()"
-        >
-          <i class="bi bi-box-arrow-left"></i> Cerrar sesión
-        </a>
+      <button class="nav-menu__link nav-menu__link--logout" (click)="cerrarSesion()">
+        <i class="bi bi-box-arrow-left"></i> <span>Cerrar sesión</span>
       </button>
     </footer>
   </aside>
 
   <main class="admin-layout__main">
     <header class="admin-layout__topbar topbar">
-      <h1 class="topbar__title">Administración</h1>
+      <div class="topbar__left">
+        <button class="topbar__menu-btn" (click)="toggleSidebar()">
+          <i class="bi bi-list"></i>
+        </button>
+        <h1 class="topbar__title mb-0">Administración de RecycleWare</h1>
+      </div>
       <div class="topbar__actions"></div>
     </header>
 

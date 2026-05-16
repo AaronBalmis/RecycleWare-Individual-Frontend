@@ -9,9 +9,11 @@ import { AuthService } from '../../core/services/auth.services';
   templateUrl: './admin-layout.component.html',
   styleUrl: './admin-layout.component.scss'
 })
+
 export class AdminLayoutComponent {
   private authService = inject(AuthService);
   private router = inject(Router);
+  isSidebarOpen: boolean = false;
 
   cerrarSesion(): void {
     // 1. Borramos la sesión
@@ -19,5 +21,13 @@ export class AdminLayoutComponent {
     
     // 2. Redirigimos al login
     this.router.navigate(['/login']);
+  }
+  
+  toggleSidebar(): void {
+    this.isSidebarOpen = !this.isSidebarOpen;
+  }
+
+  closeSidebar(): void {
+    this.isSidebarOpen = false;
   }
 }

@@ -1,0 +1,109 @@
+@import '../../../scss/variables';  
+
+.config-card {
+  background-color: hsl(210, 40%, 98%); 
+  border-radius: 16px;
+  height: 180px; 
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.25s ease-in-out;
+  box-shadow: 0 4px 6px -1px rgba($dark, 0.05);
+
+  h4 {
+    color: hsl(215, 25%, 15%); 
+    letter-spacing: 0.5px;
+  }
+
+  &:hover {
+    background-color: $light;
+    border-color: var(--bs-primary);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(var(--bs-primary-rgb), 0.15);
+    
+    h4 {
+      color: var(--bs-primary);
+    }
+  }
+}
+
+.modal-backdrop {
+  z-index: 1050;
+  background-color: rgba(15, 23, 42, 0.4); 
+  backdrop-filter: blur(3px); 
+}
+
+.modal {
+  z-index: 1055;
+  .modal-dialog { max-width: 900px; }
+  .modal-content {
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 10px 25px rgba($dark, 0.15); 
+    overflow: hidden;
+  }
+}
+
+.section-card {
+  background-color: $light;
+  border-radius: 12px;
+  padding: 1.5rem;
+  height: 100%;
+  border: 1px solid hsl(215, 50%, 90%); 
+  box-shadow: 0 4px 6px -1px rgba($dark, 0.05);
+}
+
+.section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--bs-primary); 
+  margin-bottom: 1.2rem;
+  text-transform: uppercase;
+}
+
+.form-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: hsl(215, 16%, 35%); 
+  margin-bottom: 0.5rem;
+}
+
+.form-control, .form-select {
+  border-radius: 8px;
+  border: 1px solid rgba($dark, 0.2); 
+  padding: 0.65rem 1rem;
+  background-color: hsl(210, 40%, 98%); 
+  color: hsl(215, 25%, 15%); 
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  
+  &:focus {
+    background-color: $light;
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 3px rgba(var(--bs-primary-rgb), 0.15); 
+  }
+}
+
+.custom-tabs {
+  gap: 0.5rem;
+  
+  .nav-link {
+    color: hsl(215, 16%, 45%);
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    background-color: transparent;
+    border: none;
+
+    &:hover {
+      background-color: hsl(210, 40%, 96%);
+      color: var(--bs-primary);
+    }
+
+    &.active {
+      background-color: rgba(var(--bs-primary-rgb), 0.1);
+      color: var(--bs-primary);
+    }
+  }
+}

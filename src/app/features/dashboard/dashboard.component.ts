@@ -1,6 +1,8 @@
 import { Component, OnInit, inject } from '@angular/core';
-// Importamos nuestro servicio
 import { ApiService } from '../../core/services/api.service';
+import { Chart, registerables } from 'chart.js';
+
+Chart.register(...registerables);
 
 @Component({
   selector: 'app-dashboard',
@@ -9,47 +11,73 @@ import { ApiService } from '../../core/services/api.service';
   styleUrl: './dashboard.component.scss'
 })
 export class DashboardComponent implements OnInit {
-  // 1. Inyectamos el servicio
   private apiService = inject(ApiService);
 
-  // 2. Variables reactivas que la vista (HTML) estará vigilando
+  public chart: any;
+
+  resumenAdmin: any = {
+    totalProductos: 0,
+    equiposOperativos: 0,
+    donacionesPendientes: 0,
+    solicitudesPendientes: 0
+  };
+
   impactoTotal: number = 0;
-  equiposEntregados: number = 0;
   alertasStock: number = 0;
 
-  // El ngOnInit se ejecuta automáticamente en cuanto la pantalla carga
+  cargando: boolean = true;
+
   ngOnInit(): void {
     this.cargarEstadisticas();
   }
 
- private cargarEstadisticas(): void {
-    // Suscripción 1: Impacto Global
+  private cargarEstadisticas(): void {
+    this.apiService.getResumenDashboard().subscribe({
+      next: (data: any) => {
+        this.resumenAdmin = data;
+        this.cargando = false;
+
+        if (data.productosPorCategoria) {
+          this.crearGraficoCategoria(data.productosPorCategoria);
+        }
+      },
+      error: (error: any) => {
+        console.error('Fallo al traer el resumen de administración', error);
+        this.cargando = false;
+      }
+    });
+
     this.apiService.getImpactoGlobal().subscribe({
-      next: (datosDelBackend: number) => { // <-- Le decimos que será un número
-        this.impactoTotal = datosDelBackend;
-      },
-      error: (error: any) => { // <-- Le decimos a TypeScript que acepte cualquier error
-        console.error('Fallo al traer el Impacto Global', error);
-      }
+      next: (datos: number) => this.impactoTotal = datos,
+      error: (err: any) => console.error('Fallo al traer Impacto', err)
     });
 
-    // Suscripción 2: Equipos Entregados
-    this.apiService.getEquiposEntregados().subscribe({
-      next: (datosDelBackend: number) => { // <-- Le decimos que será un número
-        this.equiposEntregados = datosDelBackend;
-      },
-      error: (error: any) => { 
-        console.error('Fallo al traer los Equipos Entregados', error);
-      }
-    });
-
-    // Suscripción 3: Alertas de Stock
     this.apiService.getAlertasStock().subscribe({
-      next: (datosDelBackend: any[]) => { // <-- Le decimos que será un Array
-        this.alertasStock = datosDelBackend.length; 
+      next: (datos: any[]) => this.alertasStock = datos.length,
+      error: (err: any) => console.error('Fallo al traer Alertas', err)
+    });
+  }
+
+  crearGraficoCategoria(datosCategoria: any): void {
+    const etiquetas = Object.keys(datosCategoria);
+    const valores = Object.values(datosCategoria);
+
+    this.chart = new Chart('graficoCategorias', {
+      type: 'doughnut',
+      data: {
+        labels: etiquetas,
+        datasets: [{
+          label: 'Cantidad de Productos',
+          data: valores,
+          backgroundColor: ['#0d3b4e', '#41b883', '#ffc107', '#e74c3c', '#9b59b6'], hoverOffset: 4
+        }]
       },
-      error: (error: any) => { 
-        console.error('Fallo al traer las Alertas de Stock', error);
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'right' }
+        }
       }
     });
   }

@@ -1,0 +1,257 @@
+<div class="container-fluid p-4">
+  <h2 class="fw-bold mb-5 text-dark">Panel de Control Configuración</h2>
+
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="config-card d-flex align-items-center justify-content-center" (click)="abrirModalCategorias()">
+        <h4 class="m-0 fw-bold">Categorías Hardware</h4>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="config-card d-flex align-items-center justify-content-center" (click)="abrirModalEstadosProducto()">
+        <h4 class="m-0 fw-bold">Estados de Productos</h4>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="config-card d-flex align-items-center justify-content-center" (click)="abrirModalLogisticos()">
+        <h4 class="m-0 fw-bold">Estados Logísticos</h4>
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (mostrarModalCategorias) {
+<div class="modal-backdrop fade show"></div>
+<div class="modal d-block fade show" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+
+      <div class="modal-header border-0 py-3 ps-4">
+        <h5 class="modal-title fw-bold text-primary">Gestión de Categorías Hardware</h5>
+        <button type="button" class="btn-close" (click)="cerrarModal()"></button>
+      </div>
+
+      <div class="modal-body p-4 bg-light-subtle">
+        <div class="row g-4">
+
+          <div class="col-md-5">
+            <div class="section-card">
+              <h6 class="section-title"><i class="bi bi-plus-circle me-2"></i>Nueva Categoría</h6>
+              <form [formGroup]="categoriaForm" (ngSubmit)="guardarCategoria()">
+                <label class="form-label">Nombre</label>
+                <input type="text" class="form-control mb-3" formControlName="nombre"
+                  placeholder="Ej: Monitor, Teclado..."
+                  [ngClass]="{'is-invalid': categoriaForm.get('nombre')?.invalid && categoriaForm.get('nombre')?.touched}">
+
+                <button type="submit" class="btn btn-primary w-100 shadow-sm" [disabled]="categoriaForm.invalid">
+                  Añadir Categoría
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-md-7">
+            <div class="section-card">
+              <h6 class="section-title"><i class="bi bi-list-ul me-2"></i>Categorías Actuales</h6>
+
+              <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="bg-light sticky-top">
+                    <tr>
+                      <th>Nombre</th>
+                      <th class="text-end">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (cat of categorias; track cat.id) {
+                    <tr>
+                      <td class="fw-medium text-dark">{{ cat.nombre }}</td>
+                      <td class="text-end">
+                        <button class="btn btn-sm btn-outline-danger" (click)="eliminarCategoria(cat.id)">
+                          <i class="bi bi-trash">Eliminar</i>
+                        </button>
+                      </td>
+                    </tr>
+                    } @empty {
+                    <tr>
+                      <td colspan="2" class="text-center py-4 text-muted">
+                        {{ cargandoCategorias ? 'Cargando...' : 'No hay categorías registradas.' }}
+                      </td>
+                    </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}
+
+@if (mostrarModalLogisticos) {
+<div class="modal-backdrop fade show"></div>
+<div class="modal d-block fade show" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+
+      <div class="modal-header border-0 py-3 ps-4 pe-4 d-flex flex-column align-items-start bg-white">
+        <div class="d-flex w-100 justify-content-between align-items-center mb-3">
+          <h5 class="modal-title fw-bold text-primary">Gestión de Estados Logísticos</h5>
+          <button type="button" class="btn-close" (click)="cerrarModalLogisticos()"></button>
+        </div>
+
+        <ul class="nav nav-pills custom-tabs w-100">
+          <li class="nav-item">
+            <button class="nav-link" [class.active]="pestanaLogisticaActiva === 'donaciones'"
+              (click)="cambiarPestanaLogistica('donaciones')">
+              <i class="bi bi-box-seam me-2"></i>Donaciones
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" [class.active]="pestanaLogisticaActiva === 'solicitudes'"
+              (click)="cambiarPestanaLogistica('solicitudes')">
+              <i class="bi bi-send me-2"></i>Solicitudes
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" [class.active]="pestanaLogisticaActiva === 'disponibilidad'"
+              (click)="cambiarPestanaLogistica('disponibilidad')">
+              <i class="bi bi-tags me-2"></i>Disponibilidad (Almacén)
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="modal-body p-4 bg-light-subtle">
+        <div class="row g-4">
+
+          <div class="col-md-5">
+            <div class="section-card">
+              <h6 class="section-title">
+                <i class="bi bi-plus-circle me-2"></i>Nuevo Estado ({{ pestanaLogisticaActiva }})
+              </h6>
+
+              <form [formGroup]="logisticoForm" (ngSubmit)="guardarLogistico()">
+                <label class="form-label">Nombre del Estado</label>
+
+                <input type="text" class="form-control mb-3" formControlName="nombre"
+                  placeholder="Ej: En Tránsito, Pendiente..."
+                  [ngClass]="{'is-invalid': logisticoForm.get('nombre')?.invalid && logisticoForm.get('nombre')?.touched}">
+
+                <button type="submit" class="btn btn-primary w-100 shadow-sm" [disabled]="logisticoForm.invalid">
+                  Añadir a {{ pestanaLogisticaActiva }}
+                </button>
+              </form>
+
+            </div>
+          </div>
+
+          <div class="col-md-7">
+            <div class="section-card">
+              <h6 class="section-title">
+                <i class="bi bi-list-ul me-2"></i>Estados de {{ pestanaLogisticaActiva }}
+              </h6>
+              <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="bg-light sticky-top">
+                    <tr>
+                      <th>Nombre</th>
+                      <th class="text-end">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (item of datosLogisticos; track item.id) {
+                    <tr>
+                      <td class="fw-medium text-dark">{{ item.nombre }}</td>
+                      <td class="text-end">
+                        <button class="btn btn-sm btn-outline-danger" (click)="eliminarLogistico(item.id)">
+                          <i class="bi bi-trash">Eliminar</i>
+                        </button>
+                      </td>
+                    </tr>
+                    } @empty {
+                    <tr>
+                      <td colspan="2" class="text-center py-4 text-muted">
+                        No hay estados registrados en {{ pestanaLogisticaActiva }}.
+                      </td>
+                    </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}
+
+@if (mostrarModalEstadosProducto) {
+<div class="modal-backdrop fade show"></div>
+<div class="modal d-block fade show" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+      <div class="modal-header border-0 py-3 ps-4 pe-4 bg-white d-flex justify-content-between align-items-center">
+        <h5 class="modal-title fw-bold text-primary">Gestión de Estados Físicos</h5>
+        <button type="button" class="btn-close" (click)="mostrarModalEstadosProducto = false"></button>
+      </div>
+      <div class="modal-body p-4 bg-light-subtle">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <div class="section-card">
+              <h6 class="section-title"><i class="bi bi-plus-circle me-2"></i>Nuevo Estado</h6>
+              <form [formGroup]="logisticoForm" (ngSubmit)="guardarEstadoProducto()">
+                <label class="form-label">Nombre del Estado</label>
+                <input type="text" class="form-control mb-3" formControlName="nombre"
+                  placeholder="Ej: Operativo, Para Reparar...">
+                <button type="submit" class="btn btn-primary w-100 shadow-sm" [disabled]="logisticoForm.invalid">Añadir
+                  Estado</button>
+              </form>
+            </div>
+          </div>
+          <div class="col-md-7">
+            <div class="section-card">
+              <h6 class="section-title"><i class="bi bi-list-ul me-2"></i>Estados Actuales</h6>
+              <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="bg-light sticky-top">
+                    <tr>
+                      <th>Nombre</th>
+                      <th class="text-end">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (item of estadosProducto; track item.id) {
+                    <tr>
+                      <td class="fw-medium text-dark">{{ item.nombre }}</td>
+                      <td class="text-end">
+                        <button class="btn btn-sm btn-outline-danger"
+                          (click)="eliminarEstadoProducto(item.id)">Eliminar<i class="bi bi-trash"></i></button>
+                      </td>
+                    </tr>
+                    } @empty {
+                    <tr>
+                      <td colspan="2" class="text-center py-4 text-muted">No hay estados físicos registrados.</td>
+                    </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}

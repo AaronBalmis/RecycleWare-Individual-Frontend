@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ApiService } from '../../../core/services/api.service';
 import { Producto, Categoria, Estado, Disponibilidad } from '../../../core/models/producto.interface';
@@ -13,10 +13,14 @@ import { Producto, Categoria, Estado, Disponibilidad } from '../../../core/model
 export class InventoryComponent implements OnInit {
   private apiService = inject(ApiService);
   private fb = inject(FormBuilder);
+  private cdr = inject(ChangeDetectorRef);
 
   // --- VARIABLES DE DATOS ---
   productos: Producto[] = []; // El catálogo original intacto
   productosFiltrados: Producto[] = [];
+  categorias: any[] = [];
+  estadosProducto: any[] = [];
+  disponibilidades: any[] = [];
 
   // --- VARIABLES PARA LOS DESPLEGABLES ---
   categoriasUnicas: string[] = [];
@@ -51,7 +55,6 @@ export class InventoryComponent implements OnInit {
   productoEnEdicion: Producto | null = null;
 
   ngOnInit(): void {
-    // 1. Construimos las reglas estrictas del formulario basadas en tu Producto.java
     this.productoForm = this.fb.group({
       nombre: ['', [Validators.required, Validators.maxLength(100)]],
       descripcion: ['', [Validators.required, Validators.maxLength(200)]],
@@ -61,6 +64,7 @@ export class InventoryComponent implements OnInit {
       idDisponibilidad: ['', Validators.required]
     });
 
+    this.cargarDesplegables();
     this.cargarInventario();
   }
   private cargarInventario(): void {
@@ -69,12 +73,10 @@ export class InventoryComponent implements OnInit {
         this.productos = datosDelBackend;
         this.productosFiltrados = datosDelBackend;
         
-        // Strings para los filtros de la tabla
         this.categoriasUnicas = [...new Set(datosDelBackend.map(p => p.categoria.nombre))];
         this.estadosUnicos = [...new Set(datosDelBackend.map(p => p.estado.nombre))];
         this.disponibilidadesUnicas = [...new Set(datosDelBackend.map(p => p.disponibilidad.nombre))]; 
 
-        // Objetos completos (con ID) para los desplegables del Formulario (Map para borrar duplicados)
         this.categoriasCompletas = Array.from(new Map(datosDelBackend.map(p => [p.categoria.id, p.categoria])).values());
         this.estadosCompletos = Array.from(new Map(datosDelBackend.map(p => [p.estado.id, p.estado])).values());
         this.disponibilidadesCompletas = Array.from(new Map(datosDelBackend.map(p => [p.disponibilidad.id, p.disponibilidad])).values());
@@ -82,6 +84,32 @@ export class InventoryComponent implements OnInit {
         this.aplicarFiltros(); 
       },
       error: (error: any) => console.error('Fallo', error)
+    });
+  }
+
+  cargarDesplegables(): void {
+    this.apiService.getCategorias().subscribe({
+      next: (data: any) => {
+        this.categorias = data;
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => console.error('Error cargando categorías', err)
+    });
+
+    this.apiService.getEstadosProducto().subscribe({
+      next: (data: any) => {
+        this.estadosProducto = data;
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => console.error('Error cargando estados', err)
+    });
+
+    this.apiService.getDisponibilidad().subscribe({
+      next: (data: any) => {
+        this.disponibilidades = data;
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => console.error('Error cargando disponibilidad', err)
     });
   }
 
@@ -115,20 +143,19 @@ export class InventoryComponent implements OnInit {
     this.aplicarOrden();
   }
 
-  // --- NUEVOS MÉTODOS DE ORDENACIÓN ---
+  // ---  MÉTODOS DE ORDENACIÓN ---
 
   cambiarOrden(columna: string): void {
     if (this.columnaOrden === columna) {
-      this.ordenAscendente = !this.ordenAscendente; // Si clickamos en la misma, invertimos el orden
+      this.ordenAscendente = !this.ordenAscendente; 
     } else {
       this.columnaOrden = columna;
-      this.ordenAscendente = true; // Si es una columna nueva, por defecto de A a Z
+      this.ordenAscendente = true; 
     }
     this.aplicarOrden();
   }
 
   private aplicarOrden(): void {
-    // Si el usuario ha seleccionado una columna, ordenamos la lista
     if (this.columnaOrden) {
       this.productosFiltrados.sort((a, b) => {
         let valorA: string | number = '';
@@ -145,7 +172,7 @@ export class InventoryComponent implements OnInit {
         if (valorA < valorB) return this.ordenAscendente ? -1 : 1;
         if (valorA > valorB) return this.ordenAscendente ? 1 : -1;
 
-        // Desempate por ID
+        
         if (a.id < b.id) return this.ordenAscendente ? -1 : 1;
         if (a.id > b.id) return this.ordenAscendente ? 1 : -1;
         return 0;
@@ -189,12 +216,12 @@ export class InventoryComponent implements OnInit {
       const datosGuardar = {
         nombre: valores.nombre,
         descripcion: valores.descripcion,
-        imagenUrl: valores.imagenUrl,
+       imagenUrl: valores.imagenUrl ? valores.imagenUrl : null,
         categoria: { id: Number(valores.idCategoria) },
         estado: { id: Number(valores.idEstado) },
         disponibilidad: { id: Number(valores.idDisponibilidad) }
       };
-
+console.log('PAQUETE QUE SE ENVÍA A SPRING BOOT:', datosGuardar);
       if (this.productoEnEdicion) {
         // --- CAMINO 1: ACTUALIZAR (PUT) ---
         this.apiService.actualizarProducto(this.productoEnEdicion.id, datosGuardar).subscribe({

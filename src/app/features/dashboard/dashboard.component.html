@@ -1,15 +1,157 @@
-<p>dashboard works!</p>
-<article class="stat-card stat-card--success">
-      <h3 class="stat-card__value">{{ impactoTotal }} Kg</h3>
-      <p class="stat-card__desc">CO2 Ahorrado</p>
-    </article>
+<section class="dashboard-section">
+  <header class="mb-4">
+    <h2 class="fw-bold m-0">Panel General</h2>
+    <p class="text-muted">Resumen del estado actual de RecycleWare</p>
+  </header>
 
-    <article class="stat-card stat-card--info">
-      <h3 class="stat-card__value">{{ equiposEntregados }}</h3>
-      <p class="stat-card__desc">Este mes</p>
-    </article>
+  <div class="row g-4 mb-5">
 
-    <article class="stat-card stat-card--danger">
-      <h3 class="stat-card__value">{{ alertasStock }}</h3>
-      <p class="stat-card__desc">Categorías vacías</p>
-    </article>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100 bg-primary text-white">
+        <div class="card-body d-flex flex-column justify-content-center align-items-center text-center py-4">
+          <i class="bi bi-box-seam fs-1 mb-2 opacity-75"></i>
+          <h3 class="fw-bold display-5 mb-0">
+            @if (cargando) { <span class="spinner-border spinner-border-sm"></span> }
+            @else { {{ resumenAdmin.totalProductos }} }
+          </h3>
+          <span class="text-uppercase small fw-semibold tracking-wide">Inventario Total</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100 bg-success text-white">
+        <div class="card-body d-flex flex-column justify-content-center align-items-center text-center py-4">
+          <i class="bi bi-pc-display fs-1 mb-2 opacity-75"></i>
+          <h3 class="fw-bold display-5 mb-0">
+            @if (cargando) { <span class="spinner-border spinner-border-sm"></span> }
+            @else { {{ resumenAdmin.equiposOperativos }} }
+          </h3>
+          <span class="text-uppercase small fw-semibold tracking-wide">Equipos Operativos</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100 bg-warning text-dark">
+        <div class="card-body d-flex flex-column justify-content-center align-items-center text-center py-4">
+          <i class="bi bi-box-arrow-in-down fs-1 mb-2 opacity-75"></i>
+          <h3 class="fw-bold display-5 mb-0">
+            @if (cargando) { <span class="spinner-border spinner-border-sm"></span> }
+            @else { {{ resumenAdmin.donacionesPendientes }} }
+          </h3>
+          <span class="text-uppercase small fw-semibold tracking-wide">Donaciones Pendientes</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100 bg-danger text-white">
+        <div class="card-body d-flex flex-column justify-content-center align-items-center text-center py-4">
+          <i class="bi bi-clipboard-data fs-1 mb-2 opacity-75"></i>
+          <h3 class="fw-bold display-5 mb-0">
+            @if (cargando) { <span class="spinner-border spinner-border-sm"></span> }
+            @else { {{ resumenAdmin.solicitudesPendientes }} }
+          </h3>
+          <span class="text-uppercase small fw-semibold tracking-wide">Solicitudes Pendientes</span>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="row g-4">
+
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-header bg-white border-0 pt-4 pb-0">
+            <h6 class="fw-bold mb-0 text-uppercase tracking-wide">Últimos Equipos Registrados</h6>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="text-muted small">
+                  <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (producto of resumenAdmin.ultimosProductos; track producto.id) {
+                  <tr>
+                    <td class="fw-semibold text-secondary">#{{ producto.id }}</td>
+                    <td class="fw-medium">{{ producto.nombre }}</td>
+                    <td>{{ producto.categoria?.nombre || 'N/A' }}</td>
+                    <td>
+                      <span class="badge bg-light text-dark border">{{ producto.estado?.nombre || 'N/A' }}</span>
+                    </td>
+                  </tr>
+                  } @empty {
+                  <tr>
+                    <td colspan="4" class="text-center text-muted py-3">No hay productos recientes</td>
+                  </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-header bg-white border-0 pt-4 pb-0">
+            <h6 class="fw-bold mb-0 text-uppercase tracking-wide">Últimas Donaciones Recibidas</h6>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="text-muted small">
+                  <tr>
+                    <th>ID</th>
+                    <th>Donante</th>
+                    <th>Cant.</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (donacion of resumenAdmin.ultimasDonaciones; track donacion.id) {
+                  <tr>
+                    <td class="fw-semibold text-secondary">#{{ donacion.id }}</td>
+                    <td class="fw-medium">{{ donacion.donante?.nombre || 'Anónimo' }}</td>
+                    <td>{{ donacion.cantidadProductos }} uds.</td>
+                    <td>
+                      <span class="badge bg-light text-dark border">{{ donacion.estado?.nombre || 'N/A' }}</span>
+                    </td>
+                  </tr>
+                  } @empty {
+                  <tr>
+                    <td colspan="4" class="text-center text-muted py-3">No hay donaciones recientes</td>
+                  </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="row mb-5">
+      <div class="col-12">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <h6 class="fw-bold mb-4 text-uppercase tracking-wide text-center">Distribución del Inventario por Categoría
+            </h6>
+
+            <div class="chart-container">
+              <canvas id="graficoCategorias"></canvas>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

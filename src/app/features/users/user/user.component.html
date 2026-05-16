@@ -1,48 +1,32 @@
 <div class="container-fluid p-4">
   <div class="d-flex justify-content-between align-items-center mb-4">
     <h2 class="fw-bold m-0">Gestión de Usuarios</h2>
-    <button class="btn btn-primary shadow-sm">
+    <button class="btn btn-primary shadow-sm" (click)="abrirModalCrear()">
       <i class="bi bi-person-plus me-2"></i>Nuevo Usuario
     </button>
   </div>
 
   <div class="col-md-4">
-        <label class="form-label text-muted small fw-bold"
-          >Selecciona el tipo de usuario</label
-        >
-      </div>
+    <label class="form-label text-muted small fw-bold">Selecciona el tipo de usuario</label>
+  </div>
 
   <div class="d-flex mb-3 gap-2">
-    <button
-      class="btn btn-sm rounded-pill btn-filtro"
-      [ngClass]="filtroRol === 'TODOS' ? 'btn-dark' : 'btn-outline-dark'"
-      (click)="cambiarFiltro('TODOS')"
-    >
+    <button class="btn btn-sm rounded-pill btn-filtro"
+      [ngClass]="filtroRol === 'TODOS' ? 'btn-dark' : 'btn-outline-dark'" (click)="cambiarFiltro('TODOS')">
       Todos
     </button>
-    <button
-      class="btn btn-sm rounded-pill btn-filtro"
-      [ngClass]="filtroRol === 'ADMIN' ? 'btn-danger' : 'btn-outline-danger'"
-      (click)="cambiarFiltro('ADMIN')"
-    >
+    <button class="btn btn-sm rounded-pill btn-filtro"
+      [ngClass]="filtroRol === 'ADMIN' ? 'btn-danger' : 'btn-outline-danger'" (click)="cambiarFiltro('ADMIN')">
       Administradores
     </button>
-    <button
-      class="btn btn-sm rounded-pill btn-filtro"
-      [ngClass]="
+    <button class="btn btn-sm rounded-pill btn-filtro" [ngClass]="
         filtroRol === 'EMPRESA' ? 'btn-success' : 'btn-outline-success'
-      "
-      (click)="cambiarFiltro('EMPRESA')"
-    >
+      " (click)="cambiarFiltro('EMPRESA')">
       Empresas
     </button>
-    <button
-      class="btn btn-sm rounded-pill btn-filtro"
-      [ngClass]="
+    <button class="btn btn-sm rounded-pill btn-filtro" [ngClass]="
         filtroRol === 'PARTICULAR' ? 'btn-primary' : 'btn-outline-primary'
-      "
-      (click)="cambiarFiltro('PARTICULAR')"
-    >
+      " (click)="cambiarFiltro('PARTICULAR')">
       Particulares
     </button>
   </div>
@@ -56,91 +40,195 @@
               <th class="ps-4 col-usuario">Usuario / Entidad</th>
               <th class="col-email">Email</th>
               <th class="col-localidad">Localidad</th>
-              <th
-                (click)="alternarOrdenRol()"
-                class="cursor-pointer user-select-none hover-highlight col-rol"
-              >
+              <th (click)="alternarOrdenRol()" class="cursor-pointer user-select-none hover-highlight col-rol">
                 Rol
-                <i
-                  class="bi ms-1"
-                  [ngClass]="
+                <i class="bi ms-1" [ngClass]="
                     ordenRol === 'asc'
                       ? 'bi-sort-alpha-down'
                       : 'bi-sort-alpha-up'
-                  "
-                ></i>
+                  "></i>
               </th>
               <th class="text-end pe-4 col-acciones">Acciones</th>
             </tr>
           </thead>
           <tbody>
             @for (user of usuariosFiltrados; track user.id) {
-              <tr>
-                <td class="ps-4">
-                  <div class="d-flex align-items-center">
-                    <div class="avatar-circle me-3">
-                      {{ user?.nombre ? user.nombre[0].toUpperCase() : "U" }}
-                    </div>
-                    <div>
-                      <div class="fw-bold">
-                        {{ user?.nombre || "Sin nombre" }}
-                      </div>
-                      @if (user?.razonSocial) {
-                        <small class="text-muted">{{ user.razonSocial }}</small>
-                      }
-                    </div>
+            <tr>
+              <td class="ps-4">
+                <div class="d-flex align-items-center">
+                  <div class="avatar-circle me-3">
+                    {{ user?.nombre ? user.nombre[0].toUpperCase() : "U" }}
                   </div>
-                </td>
-                <td>{{ user?.correo || "N/A" }}</td>
-                <td>{{ user?.localidad || "N/A" }}</td>
-                <td>
-                  @if (user?.rol) {
-                    <span
-                      class="badge rounded-pill"
-                      [ngClass]="getBadgeClass(user.rol)"
-                    >
-                      {{ user.rol }}
-                    </span>
-                  }
-                </td>
-                <td class="text-end pe-4">
-                  <button class="btn btn-sm btn-outline-secondary me-2">
-                    Editar
-                  </button>
-                  <button
-                    class="btn btn-sm"
-                    [ngClass]="
-                      user?.id === adminIdActual
-                        ? 'btn-secondary opacity-50'
-                        : 'btn-outline-danger'
-                    "
-                    [disabled]="user?.id === adminIdActual"
-                    [title]="
-                      user?.id === adminIdActual
-                        ? 'No puedes eliminarte a ti mismo'
-                        : 'Eliminar usuario'
-                    "
-                    (click)="user?.id ? eliminarUsuario(user.id) : null"
-                  >
-                    Borrar
-                  </button>
-                </td>
-              </tr>
+                  <div>
+                    <div class="fw-bold">
+                      {{ user?.nombre || "Sin nombre" }}
+                    </div>
+                    @if (user?.razonSocial) {
+                    <small class="text-muted">{{ user.razonSocial }}</small>
+                    }
+                  </div>
+                </div>
+              </td>
+              <td>{{ user?.correo || "N/A" }}</td>
+              <td>{{ user?.localidad || "N/A" }}</td>
+              <td>
+                @if (user?.rol) {
+                <span class="badge rounded-pill" [ngClass]="getBadgeClass(user.rol)">
+                  {{ user.rol }}
+                </span>
+                }
+              </td>
+              <td class="text-end pe-4 col-acciones">
+                <button class="btn btn-sm btn-outline-secondary me-2" (click)="abrirModalEditar(user)">Editar</button>
+
+                <button class="btn btn-sm"
+                  [ngClass]="user?.rol === 'ADMIN' ? 'btn-secondary opacity-50' : 'btn-outline-danger'"
+                  [disabled]="user?.rol === 'ADMIN'"
+                  [title]="user?.rol === 'ADMIN' ? 'No se pueden eliminar administradores' : 'Eliminar usuario'"
+                  (click)="user?.rol === 'ADMIN' ? null : eliminarUsuario(user!.id!)">
+                  Borrar
+                </button>
+              </td>
+            </tr>
             } @empty {
-              <tr>
-                <td colspan="5" class="text-center py-5 text-muted">
-                  @if (cargando) {
-                    <div class="spinner-border spinner-border-sm me-2"></div>
-                    Cargando usuarios...
-                  } @else {
-                    No hay usuarios que coincidan con este filtro.
-                  }
-                </td>
-              </tr>
+            <tr>
+              <td colspan="5" class="text-center py-5 text-muted">
+                @if (cargando) {
+                <div class="spinner-border spinner-border-sm me-2"></div>
+                Cargando usuarios...
+                } @else {
+                No hay usuarios que coincidan con este filtro.
+                }
+              </td>
+            </tr>
             }
           </tbody>
         </table>
       </div>
     </div>
   </div>
+  @if (mostrarModal) {
+  <div class="modal-backdrop fade show"></div>
+  <div class="modal d-block fade show" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+
+        <div class="modal-header border-0 py-3 ps-4">
+          <h5 class="modal-title fw-bold text-primary">
+            {{ esModoEdicion ? 'Editar Perfil de Usuario' : 'Registrar Nuevo Usuario' }}
+          </h5>
+          <button type="button" class="btn-close" (click)="cerrarModal()"></button>
+        </div>
+
+        <form [formGroup]="editForm" (ngSubmit)="guardarCambios()">
+          <div class="modal-body p-4 bg-light-subtle">
+            <div class="row g-4">
+
+              <div class="col-md-6">
+                <div class="section-card">
+                  <h6 class="section-title">
+                    <i class="bi bi-person-vcard me-2"></i>Información Personal
+                  </h6>
+
+                  <div class="mb-3">
+                    <label class="form-label">Nombre Completo</label>
+                    <input type="text" class="form-control" formControlName="nombre"
+                      [ngClass]="{'is-invalid': editForm.get('nombre')?.invalid && editForm.get('nombre')?.touched}">
+                  </div>
+
+                  @if (!esModoEdicion) {
+                  <div class="mb-3">
+                    <label class="form-label">DNI / CIF</label>
+                    <input type="text" class="form-control" formControlName="dni" placeholder="Ej: 12345678A"
+                      [ngClass]="{'is-invalid': editForm.get('dni')?.invalid && editForm.get('dni')?.touched}">
+                  </div>
+                  }
+
+                  <div class="mb-3">
+                    <label class="form-label">Correo Electrónico</label>
+                    <input type="email" class="form-control" formControlName="correo"
+                      [ngClass]="{'is-invalid': editForm.get('correo')?.invalid && editForm.get('correo')?.touched}">
+                  </div>
+
+                  @if (!esModoEdicion) {
+                  <div class="mb-3">
+                    <label class="form-label">Contraseña de Acceso</label>
+                    <input type="password" class="form-control" formControlName="password"
+                      [ngClass]="{'is-invalid': editForm.get('password')?.invalid && editForm.get('password')?.touched}">
+                  </div>
+                  }
+
+                  <div class="mb-3">
+                    <label class="form-label">Teléfono</label>
+                    <input type="text" class="form-control" formControlName="telefono"
+                      [ngClass]="{'is-invalid': editForm.get('telefono')?.invalid && editForm.get('telefono')?.touched}">
+                  </div>
+
+                  <div>
+                    <label class="form-label">Rol del Sistema</label>
+                    <select class="form-select" formControlName="rol"
+                      [ngClass]="{'is-invalid': editForm.get('rol')?.invalid && editForm.get('rol')?.touched}">
+                      <option value="ADMIN">ADMIN</option>
+                      <option value="EMPRESA">EMPRESA</option>
+                      <option value="PARTICULAR">PARTICULAR</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="section-card">
+                  <h6 class="section-title">
+                    <i class="bi bi-geo-alt me-2"></i>Localización y Entidad
+                  </h6>
+
+                  <div class="mb-3">
+                    <label class="form-label">Dirección</label>
+                    <input type="text" class="form-control" formControlName="direccion"
+                      [ngClass]="{'is-invalid': editForm.get('direccion')?.invalid && editForm.get('direccion')?.touched}">
+                  </div>
+
+                  <div class="row mb-3 g-2">
+                    <div class="col-8">
+                      <label class="form-label">Localidad</label>
+                      <input type="text" class="form-control" formControlName="localidad"
+                        [ngClass]="{'is-invalid': editForm.get('localidad')?.invalid && editForm.get('localidad')?.touched}">
+                    </div>
+                    <div class="col-4">
+                      <label class="form-label">C.P.</label>
+                      <input type="text" class="form-control" formControlName="codigoPostal"
+                        [ngClass]="{'is-invalid': editForm.get('codigoPostal')?.invalid && editForm.get('codigoPostal')?.touched}">
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Razón Social <span
+                        class="fw-normal text-muted text-lowercase">(Opcional)</span></label>
+                    <input type="text" class="form-control" formControlName="razonSocial">
+                  </div>
+
+                  <div>
+                    <label class="form-label">Nombre de Contacto</label>
+                    <input type="text" class="form-control" formControlName="nombreContacto">
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="modal-footer border-0 p-3 pe-4">
+            <button type="button" class="btn btn-outline-secondary px-4" (click)="cerrarModal()">
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-primary px-4 shadow-sm" [disabled]="editForm.invalid">
+              {{ esModoEdicion ? 'Guardar Cambios' : 'Crear Usuario' }}
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+  }
 </div>

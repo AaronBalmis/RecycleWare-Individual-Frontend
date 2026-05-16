@@ -1,1 +1,7 @@
 @import '../../../scss/variables'; 
+
+.chart-container {
+  height: 300px;
+  display: flex;
+  justify-content: center;
+}
